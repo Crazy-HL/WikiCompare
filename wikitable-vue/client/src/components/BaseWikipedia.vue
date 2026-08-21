@@ -12,7 +12,7 @@
 		<div v-else-if="error" class="error-container">
 			<div class="error-icon">⚠️</div>
 			<div class="error-message">{{ error }}</div>
-			<button class="retry-button" @click="fetchWikipediaContent">重试</button>
+			<button class="retry-button" @click="fetchWikipediaContent">Retry</button>
 		</div>
 
 		<!-- 文章内容 -->
@@ -32,14 +32,14 @@
 				<button
 					@click.prevent.stop="switchView('text')"
 					:class="{ active: currentView === 'text' }"
-					title="文本视图">
+					title="Text view">
 					<font-awesome-icon :icon="['fas', 'align-left']" />
 				</button>
 
 				<button
 					@click.prevent.stop="switchView('visual')"
 					:class="{ active: currentView === 'visual' }"
-					title="可视化视图">
+					title="Visual view">
 					<font-awesome-icon :icon="['fas', 'chart-bar']" />
 				</button>
 			</div>
@@ -158,13 +158,13 @@
 	const handleSelection = () => {
 		// 如果弹出框已经显示并且有内容，则不更新
 		if (showPopup.value[props.divId] && selectedText.value[props.divId]) {
-			console.log("弹出框中已有内容，不更新");
+			console.log("Popup already has content; not updating");
 			return;
 		}
 
 		const selection = window.getSelection();
 		if (!selection.rangeCount) {
-			console.log("没有选中内容");
+			console.log("No selection made");
 			return;
 		}
 
@@ -178,16 +178,16 @@
 		// 判断选中的内容是否包含表格等 HTML 元素
 		const table = tempDiv.querySelector("table");
 		if (table) {
-			console.log(`${props.divId}选中了表格内容`);
+			console.log(`${props.divId} selected table content`);
 			table.classList.add("custom-table");
 			selectedText.value[props.divId] = tempDiv.innerHTML; // 根据 divId 存储选中内容
 		} else {
 			const text = selection.toString().trim();
 			if (!text) {
-				console.log("选中的文字为空");
+				console.log("Selected text is empty");
 				return;
 			}
-			console.log(`${props.divId}选中的文字:`, text);
+			console.log(`${props.divId} selected text:`, text);
 			selectedText.value[props.divId] = text; // 根据 divId 存储选中内容
 		}
 
@@ -260,13 +260,13 @@
 				{ text: selectedText.value[props.divId].toString().trim() }, // 使用对应 divId 的选中内容
 				data => {
 					if (data.error) {
-						console.error("后端返回的错误:", data.error);
-						alert(`处理文章内容时出错: ${data.message}`);
+						console.error("Backend returned an error:", data.error);
+						alert(`Failed to process article content: ${data.message}`);
 						return;
 					}
 
 					const jsonData = data.json_data;
-					console.log("后端返回的数据:", jsonData);
+					console.log("Backend returned data:", jsonData);
 
 					// 根据 divId 选择容器
 					const container =
@@ -274,7 +274,7 @@
 
 					if (data.data_type === "Non-Visual") {
 						renderNonVisualChart(container, data, {
-							message: "当前数据无法可视化"
+							message: "This data cannot be visualized"
 						});
 					} else {
 						renderChart(jsonData, data.chart_classification);
@@ -282,8 +282,8 @@
 				}
 			);
 		} catch (error) {
-			console.error("处理文章内容时出错:", error);
-			alert("处理文章内容时出错，请稍后重试");
+			console.error("Error while processing article content:", error);
+			alert("Failed to process article content, please try again later");
 		}
 	}
 
@@ -293,9 +293,9 @@
 			const container =
 				props.divId === "div1" ? ".chart-container1" : ".chart-container2";
 			renderNonVisualChart(container, rawJsonData, {
-				message: "JSON 数据无效"
+				message: "Invalid JSON data"
 			});
-			console.error("JSON 数据无效:", rawJsonData);
+			console.error("Invalid JSON data:", rawJsonData);
 			return;
 		}
 
@@ -319,7 +319,7 @@
 		} else if (chartType === "Stacked Bar Chart") {
 			renderStackedBarChart(container, data, options);
 		} else {
-			console.error("未知的图表类型:", chartType);
+			console.error("Unknown chart type:", chartType);
 		}
 	}
 

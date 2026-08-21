@@ -3,8 +3,8 @@
 		<div
 			v-if="isCompressedScale"
 			class="compressed-scale-badge"
-			title="由于共享线性坐标会使一侧图形不可见，当前使用共享压缩刻度。图中标签和悬浮提示仍为原始数值。">
-			压缩刻度
+			title="Shared linear axes can make one side invisible, so this view uses a shared compressed scale. Labels and tooltips still show the original values.">
+			Compressed scale
 		</div>
 		<div v-if="compressedTrendText" class="compressed-trend-change">
 			{{ compressedTrendText }}
@@ -30,7 +30,7 @@
 				</span>
 			</div>
 			<div v-if="isTextHovered && fieldKey !== 'GDP rank'" class="text-tooltip">
-				点击查看详情
+				Click to view details
 			</div>
 		</template>
 
@@ -78,7 +78,7 @@
 					{{ item }}
 				</span>
 			</div>
-			<div v-if="isTextHovered" class="text-tooltip">点击查看详情</div>
+			<div v-if="isTextHovered" class="text-tooltip">Click to view details</div>
 		</template>
 	</div>
 </template>
@@ -242,10 +242,10 @@
 				})));
 				if (change.absoluteChange === null) return "";
 				if (change.percentChange === null) {
-					return `变化 ${formatNumber(change.absoluteChange)}`;
+					return `Change ${formatNumber(change.absoluteChange)}`;
 				}
 				const sign = change.percentChange > 0 ? "+" : "";
-				return `变化 ${sign}${change.percentChange.toFixed(1)}%`;
+				return `Change ${sign}${change.percentChange.toFixed(1)}%`;
 			});
 			const createYScale = (domain, range) => {
 				if (activeScaleDecision.value.mode === "log") {
@@ -459,7 +459,7 @@
 							{
 								value: Math.max(0, 100 - Math.max(0, Math.min(100, pieData.value[0].value))),
 								displayValue: Math.max(0, 100 - Math.max(0, Math.min(100, pieData.value[0].value))),
-								name: "剩余",
+								name: "Remaining",
 								color: remainderColor,
 								isRemainder: true,
 								index: 1

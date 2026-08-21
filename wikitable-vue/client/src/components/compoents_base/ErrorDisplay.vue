@@ -2,7 +2,7 @@
 	<div class="error-container">
 		<div class="error-icon">⚠️</div>
 		<div class="error-message">{{ message }}</div>
-		<button class="retry-button" @click="onRetry">重试</button>
+		<button class="retry-button" @click="onRetry">Retry</button>
 	</div>
 </template>
 

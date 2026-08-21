@@ -2,22 +2,22 @@
 	<div class="compare-container">
 		<div v-if="store.isLoading" class="initial-loading">
 			<div class="loading-spinner"></div>
-			<p>正在准备数据对比...</p>
+			<p>Preparing comparison data...</p>
 		</div>
 
 		<div v-else-if="!store.session" class="empty-state">
-			输入两篇来源页面 URL 后开始比较。
+			Enter two source page URLs to begin comparing.
 		</div>
 
 		<div v-else-if="!rows.length" class="empty-state">
-			没有找到可对比属性。
+			No comparable attributes found.
 		</div>
 
 		<div v-else class="comparison-grid" role="table">
 			<div class="header left-column" role="columnheader">
 				{{ articleTitle("left") }}
 			</div>
-			<div class="header middle-column" role="columnheader">对比属性</div>
+			<div class="header middle-column" role="columnheader">Comparison attribute</div>
 			<div class="header right-column" role="columnheader">
 				{{ articleTitle("right") }}
 			</div>
@@ -95,8 +95,8 @@
 					<div class="icon-actions">
 						<button
 							class="icon-btn compare"
-							title="对比分析"
-							aria-label="对比分析"
+							title="Analyze comparison"
+							aria-label="Analyze comparison"
 							@click.stop="emit('compareAttribute', row)">
 							<font-awesome-icon :icon="['fas', 'align-left']" />
 						</button>
@@ -104,8 +104,8 @@
 							class="icon-btn merge"
 							:class="{ 'is-disabled': !canMergeChart(row) }"
 							:disabled="!canMergeChart(row)"
-							title="合并图表"
-							aria-label="合并图表"
+							title="Merged chart"
+							aria-label="Merged chart"
 							@click.stop="showCombinedChart(row)">
 							<font-awesome-icon :icon="['fas', 'chart-bar']" />
 						</button>
@@ -178,7 +178,7 @@
 						v-if="isFullChartPending"
 						class="chart-loading"
 						role="status"
-						aria-label="正在加载完整图表">
+						aria-label="Loading full chart">
 						<div class="chart-loading-surface"></div>
 					</div>
 					<MergedComparisonChart
@@ -537,7 +537,7 @@
 
 	const scoreTitle = row => {
 		const rankScore = row.rankScore ?? row.score;
-		return `排序差异度 ${formatScore(rankScore)}；原始差异度 ${formatScore(row.score)}`;
+		return `Ranked difference score ${formatScore(rankScore)}; raw difference score ${formatScore(row.score)}`;
 	};
 
 	const rawText = (row, side) => {
@@ -558,11 +558,11 @@
 		const rows = [];
 		const extracted = extractedValueText(row, side);
 		if (extracted) {
-			rows.push({ label: "标准化值", value: extracted });
+			rows.push({ label: "Normalized value", value: extracted });
 		}
 		const raw = rawText(row, side);
 		if (raw !== "-") {
-			rows.push({ label: "原始值", value: raw });
+			rows.push({ label: "Raw value", value: raw });
 		}
 		return rows;
 	};
@@ -658,7 +658,7 @@
 		fullChartRenderToken += 1;
 		isFullChartPending.value = false;
 		currentChart.value = {
-			title: `合并图表 - ${row.label}`,
+			title: `Combined chart - ${row.label}`,
 			data: [],
 			type: chartDataType(row),
 			visualization: "merged-comparison",

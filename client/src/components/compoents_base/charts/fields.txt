@@ -1,0 +1,200 @@
+	// 可比较字段配置（顺序即显示顺序）
+	const COMPARABLE_FIELDS = [
+		{
+			key: "GDP growth",
+			type: "percentage",
+			typeLabel: "Percentage (%)",
+			visualization: "line-chart",
+			legend: "GDP growth rate (%)"
+		},
+		{
+			key: "Export goods",
+			type: "percentage",
+			typeLabel: "Percentage (%)",
+			visualization: "stacked-chart",
+			legend: "Export goods composition (%)"
+		},
+		{
+			key: "GDP",
+			type: "number",
+			typeLabel: "Numeric (USD)",
+			visualization: "bar-chart",
+			legend: "GDP (trillion USD)"
+		},
+		{
+			key: "Population",
+			type: "number",
+			typeLabel: "Numeric (people)",
+			visualization: "bar-chart",
+			legend: "Population (hundreds of millions)"
+		},
+		{
+			key: "Labor force by occupation",
+			type: "percentage",
+			typeLabel: "Percentage (%)",
+			visualization: "pie-chart",
+			legend: "Labor force by occupation"
+		},
+		{
+			key: "Inflation (CPI)",
+			type: "percentage",
+			typeLabel: "Percentage (%)",
+			visualization: "pie-chart",
+			legend: "CPI change"
+		},
+
+		{
+			key: "Main export partners",
+			type: "percentage",
+			typeLabel: "Percentage (%)",
+			visualization: "pie-chart",
+			legend: "Labor force by occupation"
+		},
+		{
+			key: "GDP rank",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Global GDP ranking"
+		},
+		{
+			key: "Main industries",
+			type: "percentage",
+			typeLabel: "Percentage (%)",
+			visualization: "stacked-chart",
+			legend: "Main industries (%)"
+		},
+		{
+			key: "Main export partners",
+			type: "percentage",
+			typeLabel: "Percentage (%)",
+			visualization: "stacked-chart",
+			legend: "Main export partners (%)"
+		},
+		{
+			key: "GDP per capita",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "GDP per capita"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Unemployment",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Unemployment"
+		},
+		{
+			key: "Gini coefficient",
+			type: "text",
+			typeLabel: "Text",
+			visualization: "text-only",
+			legend: "Gini coefficient"
+		}
+	];

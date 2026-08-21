@@ -12,7 +12,7 @@
 				</div>
 				<div v-if="isLoading" class="loading-indicator">
 					<div class="loading-spinner"></div>
-					正在处理中...
+					Processing...
 				</div>
 			</div>
 		</div>
@@ -26,11 +26,11 @@
 				<textarea
 					v-model="userQuestion"
 					rows="2"
-					placeholder="请输入你想问的问题..."
+					placeholder="Type your question here..."
 					:disabled="isLoading"></textarea>
 				<div class="button-container">
 					<button @click="askQuestion" :disabled="isLoading">
-						{{ isLoading ? "处理中..." : "发送" }}
+						{{ isLoading ? "Processing..." : "Send" }}
 					</button>
 				</div>
 			</div>
@@ -63,7 +63,7 @@
 			chatHistory.value = [
 				{
 					role: "assistant",
-					content: "已加载比较会话。点击中间表格中的 Compare 可以查看属性解释，也可以直接提问。",
+					content: "The comparison session has loaded. Click Analyze in the middle table to inspect an attribute, or ask a question directly.",
 					timestamp: new Date().toLocaleString()
 				}
 			];
@@ -108,19 +108,19 @@
 
 	const requireSession = () => {
 		if (sessionStore.session?.sessionId) return true;
-		pushError("请先输入两篇来源页面 URL 并加载比较会话。");
+		pushError("Please enter two source page URLs and load a comparison session first.");
 		return false;
 	};
 
 	const askQuestion = async () => {
 		const question = userQuestion.value.trim();
 		if (!question) {
-			pushError("问题不能为空");
+			pushError("Question cannot be empty.");
 			return;
 		}
 		if (!requireSession()) return;
 		if (isOfflineNow()) {
-			pushError(`${WIKICOMPARE_OFFLINE_MESSAGE}<br>当前离线，问答需要调用大模型，联网后可继续使用。`);
+			pushError(`${WIKICOMPARE_OFFLINE_MESSAGE}<br>The app is offline. Question answering requires an LLM and can continue after reconnecting.`);
 			return;
 		}
 
@@ -144,12 +144,12 @@
 				role: "assistant",
 				content: formatAnalysisResult(response.answer),
 				conversationContent: response.answer,
-				source: response.llmUsed ? "LLM" : "规则回退",
+				source: response.llmUsed ? "LLM" : "Rule fallback",
 				citations: response.citations || [],
 				timestamp: new Date().toLocaleString()
 			});
 		} catch (error) {
-			pushError(`请求失败: ${error.response?.data?.error || error.message || "未知错误"}`);
+			pushError(`Request failed: ${error.response?.data?.error || error.message || "Unknown error"}`);
 		} finally {
 			isLoading.value = false;
 			scrollToBottom();
@@ -160,14 +160,14 @@
 		if (!row) return;
 		if (!requireSession()) return;
 		if (isOfflineNow()) {
-			pushError(`${WIKICOMPARE_OFFLINE_MESSAGE}<br>当前离线，属性解释需要调用后端/大模型，联网后可继续使用。`);
+			pushError(`${WIKICOMPARE_OFFLINE_MESSAGE}<br>The app is offline. Attribute explanations require the backend/LLM and can continue after reconnecting.`);
 			return;
 		}
 
 		isLoading.value = true;
 		chatHistory.value.push({
 			role: "assistant",
-			content: `正在对比分析 <strong>${row.label}</strong> 属性...`,
+			content: `Analyzing <strong>${row.label}</strong>...`,
 			timestamp: new Date().toLocaleString()
 		});
 
@@ -180,12 +180,12 @@
 				role: "assistant",
 				content: formatAnalysisResult(response.summary),
 				conversationContent: `Attribute comparison for "${row.label}": ${response.summary}`,
-				source: response.llmUsed ? "LLM" : "规则回退",
+				source: response.llmUsed ? "LLM" : "Rule fallback",
 				citations: response.citations || [],
 				timestamp: new Date().toLocaleString()
 			});
 		} catch (error) {
-			pushError(`对比分析失败: ${error.response?.data?.error || error.message || "未知错误"}`);
+			pushError(`Comparison analysis failed: ${error.response?.data?.error || error.message || "Unknown error"}`);
 		} finally {
 			isLoading.value = false;
 			scrollToBottom();

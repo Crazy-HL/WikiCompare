@@ -49,7 +49,7 @@ assert(
 assert(
 	div2Source.includes("isOfflineNow") &&
 		div2Source.includes("WIKICOMPARE_OFFLINE_MESSAGE") &&
-		div2Source.includes("当前离线") &&
+		div2Source.includes("Offline") &&
 		div2Source.indexOf("if (isOfflineNow())") < div2Source.indexOf("postJson(\"api/ask\"") &&
 		div2Source.indexOf("if (isOfflineNow())") < div2Source.indexOf("postJson(\"api/analyze-attribute\""),
 	"question answering and attribute analysis should show a clear offline message instead of calling backend/LLM"
@@ -59,7 +59,7 @@ assert(
 	urlCompareSource.includes("offlineStatusText") &&
 		urlCompareSource.includes("window.addEventListener(\"offline\"") &&
 		urlCompareSource.includes("store.error") &&
-		urlCompareSource.includes("当前离线"),
+		urlCompareSource.includes("Offline"),
 	"URL compare controls should surface offline state to users"
 );
 

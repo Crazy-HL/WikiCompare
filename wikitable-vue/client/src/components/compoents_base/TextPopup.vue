@@ -9,14 +9,14 @@
 			<button
 				@click.prevent.stop="switchView('text')"
 				:class="{ active: currentView === 'text' }"
-				title="文本视图">
+				title="Text view">
 				<font-awesome-icon :icon="['fas', 'align-left']" />
 			</button>
 
 			<button
 				@click.prevent.stop="switchView('visual')"
 				:class="{ active: currentView === 'visual' }"
-				title="可视化视图">
+				title="Visual view">
 				<font-awesome-icon :icon="['fas', 'chart-bar']" />
 			</button>
 		</div>
@@ -117,13 +117,13 @@
 				{ text: props.content.toString().trim() },
 				data => {
 					if (data.error) {
-						console.error("后端返回的错误:", data.error);
-						alert(`处理文章内容时出错: ${data.message}`);
+						console.error("Backend returned an error:", data.error);
+						alert(`Failed to process article content: ${data.message}`);
 						return;
 					}
 
 					const jsonData = data.json_data;
-					console.log("后端返回的数据:", jsonData);
+					console.log("Backend returned data:", jsonData);
 
 					cachedChartData.value = jsonData;
 					cachedChartType.value = data.chart_classification;
@@ -132,7 +132,7 @@
 
 					if (data.data_type === "Non-Visual") {
 						renderNonVisualChart(`.${props.containerClass}`, data, {
-							message: "当前数据无法可视化"
+							message: "This data cannot be visualized"
 						});
 					} else {
 						renderChart(jsonData, data.chart_classification);
@@ -140,21 +140,21 @@
 				}
 			);
 		} catch (error) {
-			console.error("处理文章内容时出错:", error);
-			alert("处理文章内容时出错，请稍后重试");
+			console.error("Error while processing article content:", error);
+			alert("Failed to process article content, please try again later");
 		}
 	}
 
 	function renderChart(rawJsonData, chartType) {
 		if (!rawJsonData || typeof rawJsonData !== "object") {
 			renderNonVisualChart(`.${props.containerClass}`, rawJsonData, {
-				message: "JSON 数据无效"
+				message: "Invalid JSON data"
 			});
-			console.error("JSON 数据无效:", rawJsonData);
+			console.error("Invalid JSON data:", rawJsonData);
 			return;
 		}
 
-		console.log("&&&rawJsonData:", rawJsonData);
+		console.log("Raw JSON data:", rawJsonData);
 		const data = rawJsonData.data;
 		const options = rawJsonData.options || {};
 
@@ -171,7 +171,7 @@
 		} else if (chartType === "Scatter Chart") {
 			renderScatterChart(`.${props.containerClass}`, rawJsonData);
 		} else {
-			console.error("未知的图表类型:", chartType);
+			console.error("Unknown chart type:", chartType);
 		}
 	}
 
@@ -184,7 +184,7 @@
 				chartType: cachedChartType.value
 			})
 		);
-		console.log("拖拽数据已设置:", cachedChartData.value);
+		console.log("Drag data set:", cachedChartData.value);
 	};
 
 	const handleDragEnd = () => {
@@ -201,7 +201,7 @@
 	};
 
 	const handleUpdateChart1 = data => {
-		console.log("&&&data1:", data);
+		console.log("Chart 1 update data:", data);
 		const jsonData = JSON.parse(JSON.stringify(data.jsonData));
 		d3.select(`.${props.containerClass}`).html("");
 		renderChart(jsonData, data.chartType);
@@ -211,7 +211,7 @@
 	};
 
 	const handleUpdateChart3 = data => {
-		console.log("&&&data3:", data);
+		console.log("Chart 3 update data:", data);
 		const jsonData = JSON.parse(JSON.stringify(data.jsonData));
 		d3.select(`.${props.containerClass}`).html("");
 		renderChart(jsonData, data.chartType);
@@ -221,13 +221,13 @@
 	};
 
 	onMounted(() => {
-		console.log(props.containerClass + "挂载");
+		console.log(props.containerClass + " mounted");
 		bus.on("updateChart1", handleUpdateChart1);
 		bus.on("updateChart3", handleUpdateChart3);
 	});
 
 	onUnmounted(() => {
-		console.log(props.containerClass + "卸载");
+		console.log(props.containerClass + " unmounted");
 		bus.off("updateChart1", handleUpdateChart1);
 		bus.off("updateChart3", handleUpdateChart3);
 	});

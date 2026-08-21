@@ -4,7 +4,7 @@
 			v-if="adaptiveTriggered"
 			class="merged-scale-controls"
 			role="group"
-			aria-label="合并图表刻度模式">
+			aria-label="Merged chart scale mode">
 			<button
 				v-for="option in scaleModeOptions"
 				:key="option.value"
@@ -18,7 +18,7 @@
 		<div v-if="mergedTrendText" class="merged-scale-note">
 			{{ mergedTrendText }}
 		</div>
-		<div v-if="emptyMergedChart" class="merged-empty">无可合并图表数据</div>
+		<div v-if="emptyMergedChart" class="merged-empty">No merged chart data available</div>
 		<div v-else ref="chartEl" class="merged-chart"></div>
 	</div>
 </template>
@@ -58,9 +58,9 @@
 	const selectedScaleMode = ref("auto");
 	const scaleDecision = ref(linearScaleDecision());
 	const scaleModeOptions = [
-		{ value: "auto", label: "自动优化" },
-		{ value: "linear", label: "原始线性" },
-		{ value: "index", label: "趋势指数" }
+		{ value: "auto", label: "Auto" },
+		{ value: "linear", label: "Linear" },
+		{ value: "index", label: "Trend index" }
 	];
 
 	const merged = computed(() => buildMergedComparison(props.row, props.titles));
@@ -87,7 +87,7 @@
 				const change = trendChange(series.data);
 				if (change.absoluteChange === null) return "";
 				if (change.percentChange === null) {
-					return `${series.name}：绝对变化 ${formatAxis(
+					return `${series.name}: absolute change ${formatAxis(
 						change.absoluteChange,
 						merged.value
 					)}`;

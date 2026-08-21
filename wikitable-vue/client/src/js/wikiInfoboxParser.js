@@ -1,11 +1,11 @@
 /**
- * 维基百科Infobox专业解析器 - 改进版
- * 增强数值提取能力，优化数据结构，保留原始值和提取值
+ * Wikipedia infobox parser - improved edition
+ * Improves numeric extraction, refines the data structure, and preserves both raw and extracted values
  */
 export function parseInfoboxForComparison(infoboxElement) {
     if (!infoboxElement) return null;
   
-    // 1. 提取标题和基本信息
+    // 1. 提取标题和Basic information
     const result = {
       title: extractTitle(infoboxElement),
       type: detectInfoboxType(infoboxElement),
@@ -13,7 +13,7 @@ export function parseInfoboxForComparison(infoboxElement) {
     };
   
     // 2. 按section分组处理数据
-    let currentSection = "基本信息";
+    let currentSection = "Basic information";
     const rows = infoboxElement.querySelectorAll('tr');
   
     rows.forEach(row => {
@@ -167,16 +167,16 @@ export function parseInfoboxForComparison(infoboxElement) {
       const title = cleanText(source());
       if (title) return title;
     }
-    return "无标题";
+    return "Untitled";
   }
   
   function detectInfoboxType(element) {
     const classText = `${element.className} ${element.textContent}`.toLowerCase();
-    if (/country|nation|state|国家/.test(classText)) return "国家";
-    if (/economy|经济/.test(classText)) return "经济";
-    if (/person|people|人物/.test(classText)) return "人物";
-    if (/company|公司/.test(classText)) return "公司";
-    return "其他";
+    if (/country|nation|state|Country/.test(classText)) return "Country";
+    if (/economy|Economy/.test(classText)) return "Economy";
+    if (/person|people|Person/.test(classText)) return "Person";
+    if (/company|Company/.test(classText)) return "Company";
+    return "Other";
   }
   
   function cleanFieldName(text) {
@@ -194,7 +194,7 @@ export function parseInfoboxForComparison(infoboxElement) {
       .trim();
   }
   
-  /* 中文数字转换 - 增强版 */
+  /* Chinese numeral conversion - enhanced */
   function chineseToNumber(chinese) {
     const map = { 
       零:0, 一:1, 二:2, 三:3, 四:4, 五:5, 六:6, 七:7, 八:8, 九:9, 

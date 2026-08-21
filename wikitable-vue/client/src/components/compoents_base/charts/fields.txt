@@ -1,200 +1,200 @@
-	// 可比较字段配置（顺序即显示顺序）
+	// Comparable field configuration (order matches display order)
 	const COMPARABLE_FIELDS = [
 		{
 			key: "GDP growth",
 			type: "percentage",
-			typeLabel: "百分比(%)",
+			typeLabel: "Percentage (%)",
 			visualization: "line-chart",
-			legend: "GDP年增长率（%）"
+			legend: "GDP growth rate (%)"
 		},
 		{
 			key: "Export goods",
 			type: "percentage",
-			typeLabel: "百分比(%)",
+			typeLabel: "Percentage (%)",
 			visualization: "stacked-chart",
-			legend: "主要出口商品构成（%）"
+			legend: "Main export goods composition (%)"
 		},
 		{
 			key: "GDP",
 			type: "number",
-			typeLabel: "数值(美元)",
+			typeLabel: "Numeric (USD)",
 			visualization: "bar-chart",
-			legend: "国内生产总值（单位：万亿美元）"
+			legend: "Gross domestic product (trillions of USD)"
 		},
 		{
 			key: "Population",
 			type: "number",
-			typeLabel: "数值(人)",
+			typeLabel: "Numeric (people)",
 			visualization: "bar-chart",
-			legend: "人口数量（单位：亿人）"
+			legend: "Population (hundreds of millions)"
 		},
 		{
 			key: "Labor force by occupation",
 			type: "percentage",
-			typeLabel: "百分比(%)",
+			typeLabel: "Percentage (%)",
 			visualization: "pie-chart",
-			legend: "按职业划分的劳动力"
+			legend: "Labor force by occupation"
 		},
 		{
 			key: "Inflation (CPI)",
 			type: "percentage",
-			typeLabel: "百分比(%)",
+			typeLabel: "Percentage (%)",
 			visualization: "pie-chart",
-			legend: "消费者价格指数变化"
+			legend: "Consumer price index change"
 		},
 
 		{
 			key: "Main export partners",
 			type: "percentage",
-			typeLabel: "百分比(%)",
+			typeLabel: "Percentage (%)",
 			visualization: "pie-chart",
-			legend: "按职业划分的劳动力"
+			legend: "Labor force by occupation"
 		},
 		{
 			key: "GDP rank",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "全球GDP排名"
+			legend: "Global GDP rank"
 		},
 		{
 			key: "Main industries",
 			type: "percentage",
-			typeLabel: "百分比(%)",
+			typeLabel: "Percentage (%)",
 			visualization: "stacked-chart",
-			legend: "主要产业（%）"
+			legend: "Major industries (%)"
 		},
 		{
 			key: "Main export partners",
 			type: "percentage",
-			typeLabel: "百分比(%)",
+			typeLabel: "Percentage (%)",
 			visualization: "stacked-chart",
-			legend: "主要出口伙伴（%）"
+			legend: "Main export partners (%)"
 		},
 		{
 			key: "GDP per capita",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "人均国内生产总值"
+			legend: "GDP per capita"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Unemployment",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "失业"
+			legend: "Unemployment"
 		},
 		{
 			key: "Gini coefficient",
 			type: "text",
-			typeLabel: "文本",
+			typeLabel: "Text",
 			visualization: "text-only",
-			legend: "基尼系数"
+			legend: "Gini coefficient"
 		}
 	];

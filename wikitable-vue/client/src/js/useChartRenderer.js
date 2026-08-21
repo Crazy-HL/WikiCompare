@@ -18,8 +18,8 @@ export function useChartRenderer() {
           renderLineChart(container, data)
       }
     } catch (error) {
-      console.error('图表渲染失败:', error)
-      container.innerHTML = '<div class="chart-error">渲染失败</div>'
+      console.error('Chart rendering failed:', error)
+      container.innerHTML = '<div class="chart-error">Render failed</div>'
     }
   }
 

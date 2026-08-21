@@ -4,11 +4,11 @@ import * as d3 from "d3";
 // 渲染折线图（line）
 export function renderLineChart(chartRef, data, options) {
     if (!chartRef) {
-        console.error("图表容器未找到");
+        console.error("Chart container not found");
         return;
     }
 
-    console.log("渲染折线图数据:", data);
+    console.log("Rendering line chart data:", data);
 
     const margin = { top: 20, right: 100, bottom: 50, left: 50 };
     const width = 800 - margin.left - margin.right;
@@ -38,8 +38,8 @@ export function renderLineChart(chartRef, data, options) {
         data: dataset.data.map(d => (d === undefined || d === null ? 0 : d))
     }));
 
-    console.log("清理后的 labels:", cleanedLabels);
-    console.log("清理后的 datasets:", cleanedDatasets);
+    console.log("Cleaned labels:", cleanedLabels);
+    console.log("Cleaned datasets:", cleanedDatasets);
 
     // 设置 X 轴比例尺
     const x = d3
@@ -54,10 +54,10 @@ export function renderLineChart(chartRef, data, options) {
         .domain([0, d3.max(cleanedDatasets.flatMap(d => d.data))])
         .range([height, 0]);
 
-    console.log("X 比例尺 domain:", x.domain());
-    console.log("X 比例尺 range:", x.range());
-    console.log("Y 比例尺 domain:", y.domain());
-    console.log("Y 比例尺 range:", y.range());
+    console.log("X scale domain:", x.domain());
+    console.log("X scale range:", x.range());
+    console.log("Y scale domain:", y.domain());
+    console.log("Y scale range:", y.range());
 
     // 添加 X 轴
     svg
@@ -96,7 +96,7 @@ export function renderLineChart(chartRef, data, options) {
                 const xValue = x(cleanedLabels[i]) + x.bandwidth() / 2;
                 if (isNaN(xValue)) {
                     console.error(
-                        "无效的 x 值:",
+                        "Invalid x value:",
                         xValue,
                         "labels[i]:",
                         cleanedLabels[i]
@@ -107,7 +107,7 @@ export function renderLineChart(chartRef, data, options) {
             .y(d => {
                 const yValue = y(d);
                 if (isNaN(yValue)) {
-                    console.error("无效的 y 值:", yValue, "d:", d);
+                    console.error("Invalid y value:", yValue, "d:", d);
                 }
                 return yValue;
             });
@@ -130,7 +130,7 @@ export function renderLineChart(chartRef, data, options) {
                 const cxValue = x(cleanedLabels[i]) + x.bandwidth() / 2;
                 if (isNaN(cxValue)) {
                     console.error(
-                        "无效的 cx 值:",
+                        "Invalid cx value:",
                         cxValue,
                         "labels[i]:",
                         cleanedLabels[i]
@@ -141,7 +141,7 @@ export function renderLineChart(chartRef, data, options) {
             .attr("cy", d => {
                 const cyValue = y(d);
                 if (isNaN(cyValue)) {
-                    console.error("无效的 cy 值:", cyValue, "d:", d);
+                    console.error("Invalid cy value:", cyValue, "d:", d);
                 }
                 return cyValue;
             })
@@ -181,11 +181,11 @@ export function renderLineChart(chartRef, data, options) {
 // 渲染柱状图（bar）
 export function renderBarChart(chartRef, data) {
     if (!chartRef) {
-        console.error("图表容器未找到");
+        console.error("Chart container not found");
         return;
     }
 
-    console.log("渲染bar_chart数据:", data);
+    console.log("Rendering bar chart data:", data);
 
     // 定义最小尺寸
     const minWidth = 800;
@@ -303,17 +303,17 @@ export function renderBarChart(chartRef, data) {
 
 // 渲染饼图（pie）
 export function renderPieChart(chartRef, data, options) {
-    console.log("渲染饼图数据:", data);
+    console.log("Rendering pie chart data:", data);
 }
 
 // 渲染非可视化数据的默认占位图表
 export function renderNonVisualChart(chartRef, data, options) {
     if (!chartRef) {
-        console.error("图表容器未找到");
+        console.error("Chart container not found");
         return;
     }
 
-    console.log("渲染非可视化数据图表:", data);
+    console.log("Rendering non-visual chart data:", data);
 
     const margin = { top: 20, right: 20, bottom: 20, left: 20 };
     const width = 300 - margin.left - margin.right; // 图表宽度
@@ -349,7 +349,7 @@ export function renderNonVisualChart(chartRef, data, options) {
         .attr("font-size", "16px")
         .attr("fill", "#555")
         .style("font-weight", "bold")
-        .text("数据不可视化");
+        .text("This data cannot be visualized");
 
     // 添加可选的提示信息
     if (options?.message) {
@@ -367,33 +367,33 @@ export function renderNonVisualChart(chartRef, data, options) {
 export function renderRadarChart(chartRef, data) {
     // 参数校验
     if (!chartRef) {
-        console.error("图表容器未找到");
+        console.error("Chart container not found");
         return;
     }
 
     if (!data || typeof data !== "object") {
-        console.error("无效的图表数据格式", data);
+        console.error("Invalid chart data format", data);
         return;
     }
 
     // 数据格式校验
     const requiredFields = ["metrics", "datasets"];
     if (requiredFields.some(field => !data[field])) {
-        console.error("缺失必要字段，需要包含 metrics 和 datasets", data);
+        console.error("Missing required fields; metrics and datasets are required", data);
         return;
     }
 
     if (!Array.isArray(data.metrics) || data.metrics.length === 0) {
-        console.error("metrics 必须是非空数组", data.metrics);
+        console.error("metrics must be a non-empty array", data.metrics);
         return;
     }
 
     if (!Array.isArray(data.datasets) || data.datasets.length === 0) {
-        console.error("datasets 必须是非空数组", data.datasets);
+        console.error("datasets must be a non-empty array", data.datasets);
         return;
     }
 
-    console.log("渲染radar_chart数据:", data);
+    console.log("Rendering radar chart data:", data);
 
     // 配置参数
     const margin = { top: 60, right: 160, bottom: 60, left: 60 };
@@ -511,7 +511,7 @@ export function renderRadarChart(chartRef, data) {
 //渲染堆叠图
 export function renderStackedBarChart(chartRef, chartData) {
     if (!chartRef) {
-        console.error("图表容器未找到");
+        console.error("Chart container not found");
         return;
     }
 
@@ -632,23 +632,23 @@ export function renderStackedBarChart(chartRef, chartData) {
 export function renderScatterChart(chartRef, data) {
     // 参数校验
     if (!chartRef) {
-        console.error("图表容器未找到");
+        console.error("Chart container not found");
         return;
     }
 
     if (!data || typeof data !== "object") {
-        console.error("无效的图表数据格式", data);
+        console.error("Invalid chart data format", data);
         return;
     }
 
     // 检查必要字段
     const requiredFields = ["xAxis", "yAxis", "datasets"];
     if (requiredFields.some(field => !data[field])) {
-        console.error("缺失必要字段，需要包含 xAxis、yAxis 和 datasets", data);
+        console.error("Missing required fields; xAxis, yAxis, and datasets are required", data);
         return;
     }
 
-    console.log("渲染scatter_chart数据:", data);
+    console.log("Rendering scatter chart data:", data);
 
     // 配置参数
     const margin = { top: 50, right: 100, bottom: 50, left: 50 };

@@ -80,7 +80,7 @@
 
 		const option = {
 			title: {
-				text: `${props.fieldKey} 对比`,
+				text: `${props.fieldKey} Comparison`,
 				left: "center"
 			},
 			tooltip: {
@@ -96,7 +96,14 @@
 			},
 			legend: {
 				data: Object.keys(groupedData),
-				top: 30
+				top: 30,
+				left: "center",
+				width: "92%",
+				icon: "roundRect",
+				itemGap: 18,
+				itemWidth: 14,
+				itemHeight: 8,
+				textStyle: { color: "#334155", fontSize: 12 }
 			},
 			grid: {
 				top: 80,
@@ -106,7 +113,7 @@
 				type: "category",
 				data: allYears,
 				axisLabel: {
-					formatter: value => `${value}年`
+					formatter: value => `${value}`
 				}
 			},
 			yAxis: {

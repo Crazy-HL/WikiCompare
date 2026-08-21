@@ -394,9 +394,12 @@ function buildMergedComparisonOption({ data = {}, state = {}, grid = {} } = {}) 
     legend: {
       top: 0,
       left: "center",
+      width: "92%",
       icon: "roundRect",
       itemWidth: 14,
       itemHeight: 8,
+      itemGap: 18,
+      padding: [0, 12],
       textStyle: { color: "#334155", fontSize: 12 },
     },
     grid,
@@ -422,7 +425,7 @@ function buildMergedComparisonOption({ data = {}, state = {}, grid = {} } = {}) 
       splitNumber: AXIS_SPLIT_NUMBER,
       name: axisMeasureLabel(data),
       ...(state.resolvedScaleMode === "index"
-        ? { name: "趋势指数（首值=100）" }
+        ? { name: "Trend index (first value = 100)" }
         : {}),
       nameLocation: "middle",
       nameGap: 42,

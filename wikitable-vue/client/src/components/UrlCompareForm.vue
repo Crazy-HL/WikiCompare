@@ -148,7 +148,7 @@
 
 	const offlineStatusText = computed(() =>
 		isOffline.value
-			? `${WIKICOMPARE_OFFLINE_MESSAGE} 当前离线，Compare/Regenerate 需要联网。`
+			? `${WIKICOMPARE_OFFLINE_MESSAGE} The app is offline; Compare/Regenerate requires a connection.`
 			: ""
 	);
 

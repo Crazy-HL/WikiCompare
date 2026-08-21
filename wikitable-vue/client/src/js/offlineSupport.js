@@ -1,5 +1,5 @@
 const WIKICOMPARE_OFFLINE_MESSAGE =
-	"当前离线：已缓存的文章和图表仍可查看，需要后端或大模型的功能暂不可用。";
+	"Offline: cached articles and charts are still available, but backend/LLM features are temporarily unavailable.";
 
 const isOfflineNow = () =>
 	typeof navigator !== "undefined" && navigator.onLine === false;

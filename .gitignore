@@ -12,3 +12,6 @@ wikitable-vue/client/dist/
 wikitable-vue/client/node_modules/
 wikitable-vue/client/node_modules/.cache/
 wikitable-vue/artifacts/
+client/dist/
+client/node_modules/
+server/.pytest_cache/

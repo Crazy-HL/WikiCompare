@@ -456,7 +456,7 @@ assert.notDeepStrictEqual(
   missingYearLine.scaleContext.domain
 );
 assert.deepStrictEqual(indexOption.series[0].data.map(item => item.value), [100, null, 200]);
-assert.strictEqual(indexOption.yAxis.name, "趋势指数（首值=100）");
+assert.strictEqual(indexOption.yAxis.name, "Trend index (first value = 100)");
 assert.strictEqual(tooltipHtml(indexOption, 0, 2), "●Left: 20");
 assert.strictEqual(labelText(indexOption, 0, 2), "20");
 

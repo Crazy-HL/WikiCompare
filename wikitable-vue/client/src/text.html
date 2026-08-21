@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>知乎长文静态争议度条示例</title>
+		<title>WikiCompare Visualization Example</title>
 		<style>
 			body {
 				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -19,7 +19,7 @@
 				margin-bottom: 6px;
 				font-size: 16px;
 			}
-			/* 争议度条容器 */
+			/* Controversy bar container */
 			.controversy-bar {
 				width: 200px;
 				height: 14px;
@@ -31,15 +31,15 @@
 			}
 			.controversy-support {
 				height: 100%;
-				background-color: #1f77b4; /* 蓝色 */
+				background-color: #1f77b4; /* Blue */
 				float: left;
 			}
 			.controversy-oppose {
 				height: 100%;
-				background-color: #d62728; /* 红色 */
+				background-color: #d62728; /* Red */
 				float: left;
 			}
-			/* 引用情感条容器 */
+			/* Quotation sentiment bar container */
 			.sentiment-bar {
 				display: flex;
 				gap: 3px;
@@ -63,31 +63,31 @@
 	</head>
 	<body>
 		<div class="section">
-			<div class="title">2️⃣ 现实经济压力巨大 【争议度条】</div>
-			<div class="controversy-bar" aria-label="争议度条，支持70%，反对30%">
+			<div class="title">2️⃣ Severe real-world economic pressure [controversy bar]</div>
+			<div class="controversy-bar" aria-label="Controversy bar, Support 70%, Oppose 30%">
 				<div class="controversy-support" style="width: 70%"></div>
 				<div class="controversy-oppose" style="width: 30%"></div>
 			</div>
 			<p style="margin-top: 8px; font-size: 14px; color: #555">
-				高昂的房价、生活成本以及教育费用，让年轻人对未来缺乏安全感。<br />
+				High housing prices, living costs, and education expenses leave young people feeling insecure about the future.<br />
 				<q
-					>与其把自己逼入一个不确定的未来，不如选择不婚不育，过好自己的生活。</q
+					>Rather than forcing themselves into an uncertain future, some choose not to marry or have children and to live well on their own terms.</q
 				>
 			</p>
 		</div>
 
 		<div class="section">
-			<div class="title">4️⃣ 传统家庭观念的松动 【引用情感条】</div>
-			<div class="sentiment-bar" aria-label="引用情感分布条">
-				<div class="sentiment-block positive" title="支持"></div>
-				<div class="sentiment-block positive" title="支持"></div>
-				<div class="sentiment-block neutral" title="中立"></div>
-				<div class="sentiment-block negative" title="反对"></div>
-				<div class="sentiment-block neutral" title="中立"></div>
+			<div class="title">4️⃣ The loosening of traditional family values [quotation sentiment bar]</div>
+			<div class="sentiment-bar" aria-label="Quotation sentiment distribution bar">
+				<div class="sentiment-block positive" title="Support"></div>
+				<div class="sentiment-block positive" title="Support"></div>
+				<div class="sentiment-block neutral" title="Neutral"></div>
+				<div class="sentiment-block negative" title="Oppose"></div>
+				<div class="sentiment-block neutral" title="Neutral"></div>
 			</div>
 			<p style="margin-top: 8px; font-size: 14px; color: #555">
-				当代年轻人对于“必须结婚生子”的传统观念认同感逐渐降低，“独自生活”成为一种新的正常状态。<br />
-				<q>结婚不再是人生必选项，更多人希望追求自我价值和自由。</q>
+				Today’s younger generations are increasingly less aligned with the traditional idea that marriage and childbirth are mandatory, and living alone has become a new normal.<br />
+				<q>Marriage is no longer seen as a life necessity, and more people want to pursue self-worth and freedom.</q>
 			</p>
 		</div>
 	</body>

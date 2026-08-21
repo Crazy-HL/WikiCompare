@@ -4,7 +4,7 @@
 			v-if="adaptiveTriggered"
 			class="scale-mode-switch"
 			role="group"
-			aria-label="图表刻度模式">
+			aria-label="Chart scale mode">
 			<button
 				v-for="option in scaleModeOptions"
 				:key="option.value"
@@ -27,7 +27,7 @@
 			</div>
 		</div>
 		<div v-else-if="hasNumericData" ref="chartEl" class="chart-container"></div>
-		<div v-else class="no-data">无可用数据</div>
+		<div v-else class="no-data">No data available</div>
 	</div>
 </template>
 
@@ -82,9 +82,9 @@
 	const REMAINDER_COLOR = CHART_REMAINDER_COLOR;
 	const selectedScaleMode = ref("auto");
 	const scaleModeOptions = [
-		{ value: "auto", label: "自动优化" },
-		{ value: "linear", label: "原始线性" },
-		{ value: "index", label: "趋势指数" }
+		{ value: "auto", label: "Auto" },
+		{ value: "linear", label: "Linear" },
+		{ value: "index", label: "Trend index" }
 	];
 	const scaleDecision = ref(linearScaleDecision());
 	const hasCanonicalScaleContext = computed(() =>
@@ -118,13 +118,13 @@
 		const change = trendChange(plotData.value);
 		if (change.absoluteChange === null) return "";
 		if (change.percentChange === null) {
-			return `首值为 0，绝对变化 ${formatChartNumber(
+			return `When the first value is 0, absolute change ${formatChartNumber(
 				change.absoluteChange,
 				axisType.value
 			)}`;
 		}
 		const sign = change.percentChange > 0 ? "+" : "";
-		return `${change.firstYear || "起点"} 至 ${change.lastYear || "终点"}：${sign}${change.percentChange.toFixed(1)}%`;
+		return `${change.firstYear || "Start"} to ${change.lastYear || "End"}：${sign}${change.percentChange.toFixed(1)}%`;
 	});
 
 	const isYearEntry = value => {
@@ -151,7 +151,7 @@
 		return number;
 	};
 
-	const cleanLabel = (value, fallback = "项目") => {
+	const cleanLabel = (value, fallback = "Item") => {
 		const text = String(value || "")
 			.replace(/\u00a0/g, " ")
 			.replace(/\s+/g, " ")
@@ -181,7 +181,7 @@
 						item.display ?? item.originalDisplay ?? item.raw ?? item.value,
 						originalDisplay
 					);
-					const label = cleanLabel(item.label ?? item.year ?? raw, `项目${index + 1}`);
+					const label = cleanLabel(item.label ?? item.year ?? raw, `Item ${index + 1}`);
 					return {
 						value: numericValue(item.value ?? item.raw),
 						raw,
@@ -199,7 +199,7 @@
 					raw,
 					display: raw || "-",
 					originalDisplay: raw || "-",
-					label: raw || `项目${index + 1}`,
+					label: raw || `Item ${index + 1}`,
 					year: null,
 					parent: null,
 					unit: null
@@ -234,9 +234,9 @@
 	const textRows = computed(() => {
 		const rows = normalizedData.value.length
 			? normalizedData.value
-			: [{ label: props.fieldKey || "值", display: String(props.field || "-") }];
+			: [{ label: props.fieldKey || "Value", display: String(props.field || "-") }];
 		return rows.map((item, index) => ({
-			label: item.label || `${props.fieldKey || "值"} ${index + 1}`,
+			label: item.label || `${props.fieldKey || "Value"} ${index + 1}`,
 			value: item.display || item.raw || "-"
 		}));
 	});
@@ -371,9 +371,9 @@
 						itemStyle: { color: COLORS[0] }
 					},
 					{
-						name: "剩余",
+						name: "Remaining",
 						value: Math.max(0, 100 - Math.max(0, Math.min(100, data[0].value))),
-						display: "剩余",
+						display: "Remaining",
 						silent: true,
 						label: { show: false },
 						itemStyle: { color: REMAINDER_COLOR }

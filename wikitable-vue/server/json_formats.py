@@ -4,13 +4,13 @@ def get_bar_chart_format():
     return [{
         "type": "bar",
         "data": {
-            "labels": ["类别1", "类别2", "类别3", "类别4"],  # 类别或分组
+            "labels": ["Category 1", "Category 2", "Category 3", "Category 4"],  # Category or group
             "datasets": [{
-                "label": "数据集1",
-                "data": [12, 19, 3, 5],  # 每个类别的数值
-                "backgroundColor": "#FF6384",  # 柱形的背景颜色
-                "borderColor": "#FF6384",  # 边框颜色
-                "borderWidth": 1  # 边框宽度
+                "label": "Dataset 1",
+                "data": [12, 19, 3, 5],  # Value for each category
+                "backgroundColor": "#FF6384",  # Bar fill color
+                "borderColor": "#FF6384",  # Border color
+                "borderWidth": 1  # Border width
             }]
         },
         "options": {
@@ -18,15 +18,15 @@ def get_bar_chart_format():
                 "x": {
                     "title": {
                         "display": True,
-                        "text": "类别"
+                        "text": "Category"
                     }
                 },
                 "y": {
                     "title": {
                         "display": True,
-                        "text": "值"
+                        "text": "Value"
                     },
-                    "beginAtZero": True  # Y 轴从0开始
+                    "beginAtZero": True  # Y-axis starts at 0
                 }
             }
         }
@@ -36,10 +36,10 @@ def get_pie_chart_format():
     return [{
         "type": "pie",
         "data": {
-            "labels": ["类别1", "类别2", "类别3", "类别4"],  # 类别
+            "labels": ["Category 1", "Category 2", "Category 3", "Category 4"],  # Category
             "datasets": [{
-                "data": [12, 19, 3, 5],  # 每个类别的数值
-                "backgroundColor": ["#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0"],  # 每个扇区的颜色
+                "data": [12, 19, 3, 5],  # Value for each category
+                "backgroundColor": ["#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0"],  # Color for each segment
                 "hoverBackgroundColor": ["#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0"]
             }]
         },
@@ -60,12 +60,12 @@ def get_line_chart_format():
     return [{
         "type": "line",
         "data": {
-            "labels": ["Jan", "Feb", "Mar", "Apr"],  # 时间或其他类型的连续数据
+            "labels": ["Jan", "Feb", "Mar", "Apr"],  # Continuous data such as time or other sequences
             "datasets": [{
-                "label": "数据集1",
-                "data": [65, 59, 80, 81],  # 每个数据点的数值
-                "borderColor": "#FF6384",  # 线条颜色
-                "fill": False  # 是否填充面积
+                "label": "Dataset 1",
+                "data": [65, 59, 80, 81],  # Value for each data point
+                "borderColor": "#FF6384",  # Line color
+                "fill": False  # Whether to fill the area
             }]
         },
         "options": {
@@ -73,13 +73,13 @@ def get_line_chart_format():
                 "x": {
                     "title": {
                         "display": True,
-                        "text": "月份"
+                        "text": "Month"
                     }
                 },
                 "y": {
                     "title": {
                         "display": True,
-                        "text": "值"
+                        "text": "Value"
                     },
                     "beginAtZero": True
                 }
@@ -91,9 +91,9 @@ def get_horizontal_bar_chart_format():
     return [{
         "type": "bar",
         "data": {
-            "labels": ["类别1", "类别2", "类别3", "类别4"],
+            "labels": ["Category 1", "Category 2", "Category 3", "Category 4"],
             "datasets": [{
-                "label": "数据集1",
+                "label": "Dataset 1",
                 "data": [12, 19, 3, 5],
                 "backgroundColor": "#FF6384",
                 "borderColor": "#FF6384",
@@ -101,18 +101,18 @@ def get_horizontal_bar_chart_format():
             }]
         },
         "options": {
-            "indexAxis": "y",  # 横向条形图
+            "indexAxis": "y",  # Horizontal bar chart
             "scales": {
                 "x": {
                     "title": {
                         "display": True,
-                        "text": "值"
+                        "text": "Value"
                     }
                 },
                 "y": {
                     "title": {
                         "display": True,
-                        "text": "类别"
+                        "text": "Category"
                     }
                 }
             }
@@ -123,9 +123,9 @@ def get_histogram_format():
     return [{
         "type": "bar",
         "data": {
-            "labels": ["0-10", "10-20", "20-30", "30-40"],  # 数据分组（区间）
+            "labels": ["0-10", "10-20", "20-30", "30-40"],  # Data groups (bins)
             "datasets": [{
-                "label": "数据集1",
+                "label": "Dataset 1",
                 "data": [12, 19, 3, 5],
                 "backgroundColor": "#FF6384",
                 "borderColor": "#FF6384",
@@ -137,13 +137,13 @@ def get_histogram_format():
                 "x": {
                     "title": {
                         "display": True,
-                        "text": "数据范围"
+                        "text": "Data range"
                     }
                 },
                 "y": {
                     "title": {
                         "display": True,
-                        "text": "频率"
+                        "text": "Frequency"
                     },
                     "beginAtZero": True
                 }
@@ -155,13 +155,13 @@ def get_stacked_bar_chart_format():
     return [{
         "type": "bar",
         "data": {
-            "labels": ["类别1", "类别2", "类别3", "类别4"],
+            "labels": ["Category 1", "Category 2", "Category 3", "Category 4"],
             "datasets": [{
-                "label": "数据集1",
+                "label": "Dataset 1",
                 "data": [12, 19, 3, 5],
                 "backgroundColor": "#FF6384"
             }, {
-                "label": "数据集2",
+                "label": "Dataset 2",
                 "data": [7, 11, 5, 8],
                 "backgroundColor": "#36A2EB"
             }]
@@ -171,13 +171,13 @@ def get_stacked_bar_chart_format():
                 "x": {
                     "title": {
                         "display": True,
-                        "text": "类别"
+                        "text": "Category"
                     }
                 },
                 "y": {
                     "title": {
                         "display": True,
-                        "text": "值"
+                        "text": "Value"
                     },
                     "beginAtZero": True
                 }
@@ -195,7 +195,7 @@ def get_scatter_plot_format():
         "type": "scatter",
         "data": {
             "datasets": [{
-                "label": "数据集1",
+                "label": "Dataset 1",
                 "data": [{"x": 10, "y": 20}, {"x": 15, "y": 25}, {"x": 20, "y": 30}],
                 "backgroundColor": "#FF6384",
                 "borderColor": "#FF6384",
@@ -207,13 +207,13 @@ def get_scatter_plot_format():
                 "x": {
                     "title": {
                         "display": True,
-                        "text": "X轴"
+                        "text": "X axis"
                     }
                 },
                 "y": {
                     "title": {
                         "display": True,
-                        "text": "Y轴"
+                        "text": "Y axis"
                     }
                 }
             }

@@ -37,7 +37,7 @@
 
 		const series = [
 			{
-				name: "当前数据",
+				name: "Current data",
 				type: "bar",
 				barWidth: "40%",
 				data: props.data.map(item => item.value),
@@ -50,7 +50,7 @@
 		// 如果有对比数据
 		if (props.compareData && props.compareData.length > 0) {
 			series.push({
-				name: "对比数据",
+				name: "Comparison data",
 				type: "bar",
 				barWidth: "40%",
 				data: props.compareData.map(item => item.value),

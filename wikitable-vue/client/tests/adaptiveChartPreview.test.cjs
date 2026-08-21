@@ -64,7 +64,7 @@ assert(simpleChartSource.includes("adaptiveDomain"));
 assert(simpleChartSource.includes("d3.scaleLog()"));
 assert(simpleChartSource.includes("d3.scaleSymlog()"));
 assert(simpleChartSource.includes('class="compressed-scale-badge"'));
-assert(simpleChartSource.includes("由于共享线性坐标会使一侧图形不可见"));
+assert(simpleChartSource.includes("Because shared linear axes can make one side invisible"));
 assert(simpleChartSource.includes('.attr("class", "compressed-point")'));
 assert(simpleChartSource.includes("trendChange(lineData.value"));
 assert(simpleChartSource.includes("value: point.originalValue"));

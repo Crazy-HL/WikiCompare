@@ -70,7 +70,7 @@
 			return [
 				{ ...filteredData.value[0], value: mainValue, isMain: true, index: 0 },
 				{
-					name: "剩余",
+					name: "Remaining",
 					value: Math.max(0, 100 - mainValue),
 					isRemainder: true,
 					index: 1
